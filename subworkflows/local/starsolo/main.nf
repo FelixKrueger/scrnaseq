@@ -26,6 +26,9 @@ workflow STARSOLO {
 
     assert gtf: "Must provide a gtf file ('--gtf') for STARSOLO"
 
+    assert !(star_ignore_sjdbgtf && star_index_legacy):
+        "'--star_ignore_sjdbgtf' cannot be used with a legacy iGenomes STAR index: STAR needs the GTF to rebuild its annotation tables"
+
     // The first of Gene/GeneFull in star_feature provides the count matrices
     def count_feature = star_feature.tokenize(' ').find { feature -> feature in ['Gene', 'GeneFull'] }
 
